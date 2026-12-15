@@ -3,7 +3,7 @@
 from datetime import date
 from pathlib import Path
 
-from calendar_scrapers import parse_ical, read_sources
+from town_crier import parse_ical, read_sources
 
 here = Path(__file__).parent
 source = read_sources(here / "sources.toml")["library"]

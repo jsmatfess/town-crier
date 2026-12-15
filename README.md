@@ -1,4 +1,4 @@
-# Calendar Scrapers
+# Town Crier
 
 Read public event calendars into Python objects with dates, local times, venues,
 prices, status and links back to the publisher. A weekly class can become six
@@ -8,7 +8,7 @@ published start time can stay untimed.
 The library includes 114 adapter names. Some cover a platform such as iCalendar,
 The Events Calendar, LibCal or Squarespace. Others recognize a single publisher's
 HTML or schedule conventions. The adapter registry lives in
-[feeds.py](calendar_scrapers/feeds.py).
+[feeds.py](town_crier/feeds.py).
 
 ## Try it offline
 
@@ -41,7 +41,7 @@ those calendars.
 
 ```python
 from datetime import date
-from calendar_scrapers import fetch, read_sources
+from town_crier import fetch, read_sources
 
 library = read_sources("sources.local.toml")["library"]
 snapshot = fetch(library, date.today())
@@ -51,14 +51,14 @@ for event in snapshot.listings:
 
 Use `parse_ical(source, day, data)` to parse iCalendar bytes without fetching.
 Use `fetch(source, day)` for a network read with the source's configured
-filters. Both return a [Snapshot](calendar_scrapers/feed_common.py).
+filters. Both return a [Snapshot](town_crier/feed_common.py).
 Its optional `through` date describes coverage. Check `withdrawn_keys` and
 `unverified_keys` before deciding what to do with earlier listings.
 A network or parsing error is a reason to keep the last good data.
 
 ## Scope and limits
 
-- The [data model](calendar_scrapers/model.py) was designed for in-person events
+- The [data model](town_crier/model.py) was designed for in-person events
   in Massachusetts, New Hampshire and Illinois. It assumes Central time for
   Illinois and Eastern time elsewhere. Some adapters skip online events,
   notices or listings without a verified venue.

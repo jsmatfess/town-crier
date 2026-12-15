@@ -1,6 +1,6 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Calendar Scrapers//Example//EN
+PRODID:-//Town Crier//Example//EN
 BEGIN:VEVENT
 UID:games@example.org
 DTSTAMP:20261201T120000Z

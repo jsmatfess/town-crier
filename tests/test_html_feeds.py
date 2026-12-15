@@ -4,8 +4,8 @@ import unittest
 from datetime import date
 from unittest.mock import patch
 
-from calendar_scrapers.feeds import fetch
-from calendar_scrapers.model import Source, Venue
+from town_crier.feeds import fetch
+from town_crier.model import Source, Venue
 
 
 class HtmlCalendars(unittest.TestCase):
@@ -14,7 +14,7 @@ class HtmlCalendars(unittest.TestCase):
 
     def collect(self, adapter, markup, **fields):
         source = Source("example", "Example", "https://example.org/events/", adapter, venue=self.venue, **fields)
-        with patch("calendar_scrapers.feed_common.get", return_value=markup.encode()):
+        with patch("town_crier.feed_common.get", return_value=markup.encode()):
             return fetch(source, self.today).listings
 
     def test_notices_require_a_verified_room_and_keep_start_only_times(self):
@@ -112,7 +112,7 @@ class HtmlCalendars(unittest.TestCase):
             <h3 class="eventlist-title"><a href="/event">{title}</a></h3>
             <a class="eventlist-meta-export-google" href="?dates=20261224T210000Z/20261225T030000Z"></a>
             <div class="eventlist-description">{label}</div></article></div>"""
-            with patch("calendar_scrapers.feed_common.get", return_value=markup.encode()):
+            with patch("town_crier.feed_common.get", return_value=markup.encode()):
                 return fetch(source, self.today)
         bingo, = rows("ma-kofcwhitmancom-map", "Monday Night Bingo",
                       "Doors open early at 4 PM. The matinee game starts at 6 PM").listings

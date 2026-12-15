@@ -137,7 +137,7 @@ def host_turn(host):
 def read_page(url, timeout, limit, *, opener=None, data=None, capture=None, ajax=False):
     hostname = urlsplit(public_url(url)).hostname.lower().removeprefix("www.")
     host = host_requests(hostname)
-    request = Request(url, data=data, headers={"User-Agent": "CalendarScrapers/0.1"})
+    request = Request(url, data=data, headers={"User-Agent": "TownCrier/0.1"})
     if ajax:
         request.add_header("X-Requested-With", "XMLHttpRequest")
     with host_turn(host):

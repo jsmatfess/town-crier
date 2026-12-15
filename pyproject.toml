@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "calendar-scrapers"
+name = "town-crier"
 version = "0.1.0"
 description = "Read public event calendars into normalized Python listings"
 readme = "README.md"
@@ -16,4 +16,4 @@ dependencies = [
 ]
 
 [tool.setuptools]
-packages = ["calendar_scrapers"]
+packages = ["town_crier"]

@@ -5,8 +5,8 @@ from datetime import date
 from unittest import TestCase
 from unittest.mock import patch
 
-from calendar_scrapers.feeds import fetch
-from calendar_scrapers.model import Source, Venue
+from town_crier.feeds import fetch
+from town_crier.model import Source, Venue
 
 
 class PublishedSchedules(TestCase):
@@ -16,7 +16,7 @@ class PublishedSchedules(TestCase):
     def collect(self, adapter, markup, *, key="example", titles=(), **options):
         source = Source(key, "Example", "https://example.org/", adapter, venue=self.venue,
                         include_titles=titles, **options)
-        with patch("calendar_scrapers.feed_common.get", return_value=markup.encode()):
+        with patch("town_crier.feed_common.get", return_value=markup.encode()):
             return fetch(source, self.today).listings
 
     def test_market_crosses_year_and_skips_closed_sunday(self):
@@ -142,17 +142,17 @@ class PublishedSchedules(TestCase):
                 self.collect("civic-cards", changed, venues={"hall": self.venue})
 
     def test_westfield_ignores_extra_meetup_wednesdays(self):
-        from calendar_scrapers.feed_common import Snapshot
-        from calendar_scrapers.model import Listing
+        from town_crier.feed_common import Snapshot
+        from town_crier.model import Listing
         title = "Game Night - Westfield - 1st & 3rd Wednesday of the Month"
         source = Source("ma-westfield-ma-card-and-board-game-club-westcomm", "Games",
                         "https://www.meetup.com/games/events/", "meetup", venue=self.venue)
         row = Listing("1", title, source.url + "123/", "2026-12-16", self.venue, start_time="18:00")
         rows = [replace(row, start_date=f"2026-12-{d}") for d in ("09", "16", "23", "30")]
-        with patch("calendar_scrapers.feeds.ical", return_value=Snapshot(tuple(rows))), \
-             patch("calendar_scrapers.feeds.html"), \
-             patch("calendar_scrapers.feeds.schema_events", return_value=[{"startDate": "2026-12-16T18:00"}]), \
-             patch("calendar_scrapers.feeds.schema_listing", return_value=row):
+        with patch("town_crier.feeds.ical", return_value=Snapshot(tuple(rows))), \
+             patch("town_crier.feeds.html"), \
+             patch("town_crier.feeds.schema_events", return_value=[{"startDate": "2026-12-16T18:00"}]), \
+             patch("town_crier.feeds.schema_listing", return_value=row):
             result, = fetch(source, self.today).listings
         self.assertEqual(result.start_date, "2026-12-16")
 
@@ -163,7 +163,7 @@ class PublishedSchedules(TestCase):
                   "url": f"https://example.org/{i}", "start_date": start, "end_date": end,
                   "venue": {"venue": name, "address": address, "city": town, "state": "MA"}}
                  for i, (start, end) in enumerate(dates)]
-        with patch("calendar_scrapers.feeds.get_json", return_value={"events": items}):
+        with patch("town_crier.feeds.get_json", return_value={"events": items}):
             return fetch(source, self.today).listings
 
     def test_support_group_filters_placeholders_and_unverified_centers(self):
@@ -198,8 +198,8 @@ class PublishedSchedules(TestCase):
 
     def test_gallery_fee_note_never_overrides_changed_total(self):
         from datetime import datetime
-        from calendar_scrapers.feeds import verified_details
-        from calendar_scrapers.model import Listing, ListingDetails
+        from town_crier.feeds import verified_details
+        from town_crier.model import Listing, ListingDetails
         detail = ListingDetails("Class", datetime(2027, 1, 9, 13), price="$15.38 including ticket fee")
         source = Source("ma-artforthesoulgallery-westcomm", "Gallery", "https://example.org/",
                         "wix-events", details={"key": detail})

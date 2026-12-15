@@ -8,7 +8,7 @@ from unittest.mock import Mock, patch
 from urllib.error import HTTPError
 from urllib.parse import parse_qs, urlsplit
 
-from calendar_scrapers import ADAPTERS, fetch, http, parse_ical, read_sources
+from town_crier import ADAPTERS, fetch, http, parse_ical, read_sources
 
 EXAMPLES = Path(__file__).resolve().parents[1] / "examples"
 TODAY = date(2026, 12, 12)
@@ -25,14 +25,14 @@ class PublicAPI(TestCase):
         self.assertEqual(snapshot.through, date(2026, 12, 26))
         self.assertEqual([(e.start_date, e.start_time) for e in snapshot.listings],
                          [("2026-12-12", "14:00"), ("2026-12-26", "14:00")])
-        with patch("calendar_scrapers.feeds.get", return_value=data) as read:
+        with patch("town_crier.feeds.get", return_value=data) as read:
             self.assertEqual(fetch(source, TODAY), snapshot)
             read.assert_called_once_with(source.feed)
 
     def test_source_filter_is_explicit(self):
         data = (EXAMPLES / "library.ics").read_bytes().replace(b"Board game afternoon", b"Town Council Meeting")
         source = self.sources["library"]
-        with patch("calendar_scrapers.feeds.get", return_value=data):
+        with patch("town_crier.feeds.get", return_value=data):
             self.assertEqual(len(fetch(source, TODAY).listings), 2)
             filtered = replace(source, exclude_titles=("Town Council Meeting",))
             self.assertEqual(fetch(filtered, TODAY).listings, ())
@@ -40,7 +40,7 @@ class PublicAPI(TestCase):
     def test_tribe_pagination_retains_category(self):
         source = self.sources["arts"]
         pages = [{"events": [], "next_rest_url": source.feed + "?page=2"}, {"events": []}]
-        with patch("calendar_scrapers.feeds.get_json", side_effect=pages) as read:
+        with patch("town_crier.feeds.get_json", side_effect=pages) as read:
             fetch(replace(source, feed=source.feed + "?categories=workshops"), TODAY)
         queries = [parse_qs(urlsplit(call.args[0]).query) for call in read.call_args_list]
         self.assertEqual([query["categories"] for query in queries], [["workshops"], ["workshops"]])
