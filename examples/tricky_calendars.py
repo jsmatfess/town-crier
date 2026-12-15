@@ -20,6 +20,7 @@ def replay(source, pages):
 
 
 def winter_market():
+    """Skip a market closure across New Year using the verified season."""
     # This ID selects a publisher-specific rule for the winter of 2026–27.
     source = Source("ma-hopkintonwintermarket-nature", "Winter Market",
                     "https://market.example.org/faq", "winter-market",
@@ -34,6 +35,7 @@ def winter_market():
 
 
 def concert(machine_time="14:00"):
+    """Reconcile visible concert times with metadata and find the second show."""
     source = Source("concerts", "Winter Concerts", "https://music.example.org/",
                     "groton-hill", venue=Venue("Concert Hall", "1 Main St", "Groton"),
                     include_titles=("Winter Chorus",))

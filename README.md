@@ -31,6 +31,67 @@ window beginning December 12, including the final day.
 2026-12-26 14:00 Board game afternoon at Library
 ```
 
+## Explore 38 adapters offline
+
+Start with a music venue. From the checkout, pick one or more adapter names
+to see the listings, including ticket links when the publisher supplies them.
+
+```sh
+python -m examples.adapters rhp musicidb squarespace-events
+python -m examples.adapters --list
+python -m examples.adapters
+```
+
+The first command runs three examples. The second describes every example.
+The last runs the whole collection. Each example uses the real adapter with
+small, invented responses and a fixed date of December 14, 2026. The samples
+illustrate publisher formats and do not describe actual upcoming shows.
+
+### Two sets, one page
+
+The RHP example gives both sets the same title and event page. The early show
+is sold out. Each set has its own door time and ticket link.
+
+```text
+2026-12-19 18:00 | Soul Revue | River Room | doors 17:00 | sold out
+  https://music.example.org/category/series/soul
+  Tickets  https://music.example.org/ticket/p/6
+2026-12-19 21:00 | Soul Revue | River Room | doors 20:00 | scheduled
+  https://music.example.org/category/series/soul
+  Tickets  https://music.example.org/ticket/p/9
+```
+
+### Find a music example
+
+| What to look for | Adapter names |
+| --- | --- |
+| Artist tiles, age limits and cover charges | `musicidb`, `taffeta`, `the-cut` |
+| Doors, showtimes and ticket availability | `rhp`, `axs-events`, `great-american-beer-hall` |
+| Overnight shows and repeated sets | `squarespace-events`, `modern-events-calendar`, `spothopper`, `burren` |
+| Different rooms, date headers and tooltips | `capitol-center`, `dewey-hall`, `mec-library` |
+| Ticketing widgets and show dates embedded in scripts | `on-the-stage`, `north-shore-music-theatre`, `wix-events`, `eventbrite-organizer` |
+| Tour stops, price ranges and duplicate listings | `bandzoogle`, `structured-details`, `structured-class-list`, `schema-index` |
+| WordPress feeds and paginated concert pages | `tribe`, `tribe-list` |
+| Concert series, school announcements and verified dates | `groton-hill`, `public-campus`, `school-concert`, `dated-schedule` |
+
+Browse the inputs in [venue calendars](examples/venues.py),
+[structured events](examples/structured.py), [calendar feeds](examples/calendars.py)
+and [seasonal schedules](examples/tricky_calendars.py). Each function runs one
+example. For instance, edit the times in `rhp()`, then run
+`python -m examples.adapters rhp` again. The [shared fixture](examples/fixtures.py)
+maps the sample URLs to local responses. A missing page raises an error.
+
+### Libraries, town calendars and other feeds
+
+Try `python -m examples.adapters assabet civicplus meetup` to see how three
+publishers combine information across formats. The `assabet` example adds a
+cancellation in visible HTML. The `civicplus` example embeds a notice link in
+an iCalendar description. The `meetup` example supplies the address on a
+separate page.
+
+The collection also covers `ical`, `mapped-ical`, `libcal`, `communico`,
+`library-calendar`, `salem-community`, `winter-market` and `unh-home-games`.
+
 ## Try three trickier calendars
 
 ```sh
