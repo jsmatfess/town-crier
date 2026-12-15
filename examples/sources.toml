@@ -1,0 +1,16 @@
+[[source]]
+id = "library"
+name = "Example Library"
+adapter = "ical"
+url = "https://library.example.org/events/"
+feed = "https://library.example.org/events.ics"
+horizon_days = 14
+venue = { name = "Library", street = "1 Main Street", town = "Lowell", state = "MA" }
+
+[[source]]
+id = "arts"
+name = "Example Arts Center"
+adapter = "tribe"
+url = "https://arts.example.org/events/"
+feed = "https://arts.example.org/wp-json/tribe/events/v1/events"
+horizon_days = 30
