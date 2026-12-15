@@ -31,6 +31,35 @@ window beginning December 12, including the final day.
 2026-12-26 14:00 Board game afternoon at Library
 ```
 
+## Try three trickier calendars
+
+```sh
+python examples/tricky_calendars.py
+```
+
+The [demo](examples/tricky_calendars.py) passes short HTML and JSON samples to
+the same adapters used by `fetch()`. It replaces the HTTP reads so you can edit
+the samples and rerun them offline.
+
+| What the publisher gives us | What Town Crier does |
+| --- | --- |
+| A [market FAQ](town_crier/seasonal_feeds.py) says “every Sunday” from December 20 through January 3, except December 27. | Uses the publisher’s 2026–27 season rule to return December 20 and January 3. The FAQ itself gives no year. |
+| A [concert index](town_crier/seasonal_feeds.py) links to one page. The metadata gives a single start, but the description promises two shows. | Follows the link, checks the matinee against the visible time, then picks up the evening performance from the prose. |
+| A [WordPress feed](town_crier/feeds.py) drops `categories=workshops` from the next-page URL. | Restores the filter on page two and moves “SOLD OUT” from the first event’s title into its status. |
+
+The concert example runs twice. On the second pass we change just the
+machine-readable start to 3 PM. The adapter flags the conflict before returning
+either performance.
+
+```text
+One concert page lists two shows
+  2026-12-20 14:00  Winter Chorus (scheduled)
+  2026-12-20 19:30  Winter Chorus (scheduled)
+
+What if the metadata says 3 PM while the page says 2 PM?
+  Stopped for review — Concert times disagree
+```
+
 ## Read a publisher's calendar
 
 Copy [examples/sources.toml](examples/sources.toml) to `sources.local.toml`.
